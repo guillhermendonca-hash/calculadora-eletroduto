@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="Calculadora de dimensionamento de eletrodutos PVC e Peveduto." />
+
+  <!-- iOS: sem estas metas o atalho abre no Safari em vez de tela cheia -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Eletroduto" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Calculadora de Eletroduto</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Calculadora de Eletroduto</h1>
+      <p>PVC e Peveduto</p>
+    </div>
+    <button id="installBtn" class="ghost hidden">Instalar</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Adicionar cabos</h2>
+
+      <div class="grid">
+        <label>
+          Quantidade
+          <input id="qty" type="number" inputmode="numeric" min="1" value="1" />
+        </label>
+
+        <label>
+          Seção nominal
+          <select id="section">
+            <option>1.5</option><option>2.5</option><option>4</option>
+            <option selected>6</option><option>10</option><option>16</option>
+            <option>25</option><option>35</option><option>50</option>
+            <option>70</option><option>95</option><option>120</option>
+            <option>150</option><option>185</option><option>240</option>
+          </select>
+        </label>
+
+        <label>
+          Isolação
+          <select id="insulation">
+            <option>PVC 750 V</option>
+            <option>EPR/XLPE 1 kV</option>
+          </select>
+        </label>
+
+        <label>
+          Diâmetro externo (mm)
+          <input id="od" type="number" inputmode="decimal" step="0.01" min="0.01" />
+        </label>
+      </div>
+
+      <label class="check">
+        <input id="autoOd" type="checkbox" checked />
+        Estimar diâmetro pelo tipo e seção
+      </label>
+
+      <button id="addBtn" class="primary full">Adicionar grupo de cabos</button>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Cabos incluídos</h2>
+        <button id="clearBtn" class="danger-link">Limpar</button>
+      </div>
+      <div id="emptyState" class="empty">Nenhum cabo adicionado.</div>
+      <div id="cableList" class="cable-list"></div>
+    </section>
+
+    <button id="calcBtn" class="primary full large">Calcular dimensionamento</button>
+
+    <section id="resultCard" class="card hidden">
+      <h2>Resultado</h2>
+
+      <div class="result-grid">
+        <div><span>Quantidade total</span><strong id="rQty">–</strong></div>
+        <div><span>Área dos cabos</span><strong id="rArea">–</strong></div>
+        <div><span>Taxa de ocupação</span><strong id="rFactor">–</strong></div>
+        <div><span>Ø interno mínimo</span><strong id="rDiameter">–</strong></div>
+      </div>
+
+      <div class="recommendation">
+        <h3>PVC</h3>
+        <p id="rPvc">–</p>
+      </div>
+
+      <div class="recommendation">
+        <h3>Peveduto</h3>
+        <p id="rPeve">–</p>
+      </div>
+
+      <p id="warning" class="warning hidden"></p>
+
+      <button id="shareBtn" class="secondary full">Compartilhar resultado</button>
+    </section>
+
+    <section class="note">
+      <strong>Atenção:</strong> os diâmetros cadastrados são referências iniciais.
+      Sempre confirme os diâmetros externos dos cabos e internos dos eletrodutos
+      nos catálogos dos fabricantes.
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
